@@ -34,7 +34,19 @@ async def download_file(url: str, path: str):
         raise
 
 # 2) Enviar imagen a OpenAI GPT-4o con visión
-def analyze_image_with_gpt4o(image_path: str, prompt: str = "Analiza la imagen y dame una descripcion breve de su contenido"):
+def analyze_image_with_gpt4o(
+    image_path: str,
+    prompt: str = (
+        "Analiza la imagen y extrae dimensiones visibles. "
+        "Si identificas ancho y alto con unidades (m, cm, mm), convierte a metros y calcula m2. "
+        "Responde en espanol con este formato exacto:\n"
+        "- dimensiones_detectadas: <ancho x alto + unidad o 'no detectable'>\n"
+        "- conversion_a_metros: <valor o 'no aplica'>\n"
+        "- area_m2: <valor numerico o 'no aplica'>\n"
+        "- confianza: <alta/media/baja>\n"
+        "- observaciones: <breve>"
+    ),
+):
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         raise ValueError("OPENAI_API_KEY no está definida")
