@@ -49,28 +49,15 @@ def validate_stage_kommo(lead_id):
 
     status_id = data.get("status_id")
     pipeline_id = data.get("pipeline_id")
-    custom_fields = data.get("custom_fields_values", [])
 
     print(f"📌 status_id: {status_id}")
     print(f"📌 pipeline_id: {pipeline_id}")
-
-    # 🔹 Validar custom field 1827282 en true
-    custom_field_ok = False
-    for field in custom_fields:
-        if field.get("field_id") == 1827282:
-            values = field.get("values", [])
-            if values:
-                raw_value = values[0].get("value")
-                custom_field_ok = str(raw_value).strip().lower() in ["true", "1", "si", "sí"]
-            break
-
-    print(f"✅ custom_field 1827282 en true?: {custom_field_ok}")
 
     # 🔹 Validar stage
     stage_ok = status_id in [103668075]
     print(f"✅ Stage válido?: {stage_ok}")
 
-    result = stage_ok and custom_field_ok
+    result = stage_ok
     print(f"🎯 RESULTADO FINAL (return): {result}")
 
     print("🏁 Fin validate_stage_kommo\n")
